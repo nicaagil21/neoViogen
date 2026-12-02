@@ -47,34 +47,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neo Viogen - Nueva Víctima</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-    <h1>Registrar Nueva Víctima</h1>
+    <div class="contenedor">
+        <h1>Registrar Nueva Víctima</h1>
 
-    <form action="" method="POST">
-        <label for="nombre">Nombre:</label>
-        <input type="text" name="nombre" id="nombre" value="<?= htmlspecialchars($nombre) ?>">
-        <?php if (isset($errores['nombre'])): ?>
-            <p style="color: red;"><?= $errores['nombre'] ?></p>
-        <?php endif; ?>
-        <br>
+        <form action="" method="POST">
+            <label for="nombre">Nombre:</label>
+            <input type="text" name="nombre" id="nombre" value="<?= htmlspecialchars($nombre) ?>">
+            <?php if (isset($errores['nombre'])): ?>
+                <p class="error"><?= $errores['nombre'] ?></p>
+            <?php endif; ?>
 
-        <label for="apellidos">Apellidos:</label>
-        <input type="text" name="apellidos" id="apellidos" value="<?= htmlspecialchars($apellidos) ?>">
-        <?php if (isset($errores['apellidos'])): ?>
-            <p style="color: red;"><?= $errores['apellidos'] ?></p>
-        <?php endif; ?>
-        <br>
+            <label for="apellidos">Apellidos:</label>
+            <input type="text" name="apellidos" id="apellidos" value="<?= htmlspecialchars($apellidos) ?>">
+            <?php if (isset($errores['apellidos'])): ?>
+                <p class="error"><?= $errores['apellidos'] ?></p>
+            <?php endif; ?>
 
-        <label for="telefono">Teléfono:</label>
-        <input type="text" name="telefono" id="telefono" value="<?= htmlspecialchars($telefono) ?>">
-        <?php if (isset($errores['telefono'])): ?>
-            <p style="color: red;"><?= $errores['telefono'] ?></p>
-        <?php endif; ?>
-        <br>
+            <label for="telefono">Teléfono:</label>
+            <input type="text" name="telefono" id="telefono" value="<?= htmlspecialchars($telefono) ?>">
+            <?php if (isset($errores['telefono'])): ?>
+                <p class="error"><?= $errores['telefono'] ?></p>
+            <?php endif; ?>
 
-        <button type="submit">Registrar</button>
-        <a href="incidencia.php"><button type="button">Cancelar</button></a>
-    </form>
+            <button type="submit" class="btn">Registrar</button>
+            <a href="incidencia.php" class="btn btn-secundario">Cancelar</a>
+        </form>
+    </div>
 </body>
 </html>

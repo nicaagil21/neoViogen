@@ -8,9 +8,18 @@
         }
     }
 
-    //cojo la victima que venga marcada del formulario o de la url
+    //leo los agresores del txt y los meto en otro array igual que las victimas
+    $agresores = [];
+    if (file_exists('agresores.txt')) {
+        $textoAgresores = trim(file_get_contents('agresores.txt'));
+        if ($textoAgresores !== '') {
+            $agresores = explode("\n", $textoAgresores);
+        }
+    }
+
+    //cojo la victima y el agresor que vengan marcados del formulario o de la url
     $nombreCompletoVictima = $_POST['nombreCompletoVictima'] ?? $_GET['victima'] ?? '';
-    $nombreCompletoAgresor = '';
+    $nombreCompletoAgresor = $_POST['nombreCompletoAgresor'] ?? $_GET['agresor'] ?? '';
     $fechaIncidencia = '';
     $descripcionIncidencia = '';
     $errores = [];
@@ -74,42 +83,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neo Viogen</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>  <!-- 
 formulario con php metido dentro con htmlspecialchars por si acaso hay caracteres raros
 -->
-    <form action="" method="POST">
-        <label for="nombreCompletoVictima">Victima</label>
-        <select name="nombreCompletoVictima" id="nombreCompletoVictima">
-            <option value="">Selecciona una victima</option>
-            <?php foreach ($victimas as $victima): ?>
-                <?php $victima = trim($victima); ?>
-                <option value="<?= htmlspecialchars($victima) ?>" <?= ($nombreCompletoVictima === $victima) ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($victima) ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
-        <a href="nueva_victima.php"><button type="button">Nueva</button></a> <br>
+    <div class="contenedor">
+        <form action="" method="POST">
+            <label for="nombreCompletoVictima">Victima</label>
+            <!-- desplegable que recorre el array de victimas y deja marcada la que toque -->
+            <div class="fila-select">
+                <select name="nombreCompletoVictima" id="nombreCompletoVictima">
+                    <option value="">Selecciona una victima</option>
+                    <?php foreach ($victimas as $victima): ?>
+                        <?php $victima = trim($victima); ?>
+                        <option value="<?= htmlspecialchars($victima) ?>" <?= ($nombreCompletoVictima === $victima) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($victima) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <!-- enlace para ir a crear una victima nueva -->
+                <a href="nueva_victima.php" class="btn btn-secundario">Nueva</a>
+            </div>
 
-        <label for="nombreCompletoAgresor">Nombre completo del agresor</label>
-        <input type="text" name="nombreCompletoAgresor" id="nombreCompletoAgresor" value="<?= htmlspecialchars($nombreCompletoAgresor) ?>"> <br>
+            <label for="nombreCompletoAgresor">Agresor</label>
+            <!-- desplegable que recorre el array de agresores y deja marcado el que toque -->
+            <div class="fila-select">
+                <select name="nombreCompletoAgresor" id="nombreCompletoAgresor">
+                    <option value="">Selecciona un agresor</option>
+                    <?php foreach ($agresores as $agresor): ?>
+                        <?php $agresor = trim($agresor); ?>
+                        <option value="<?= htmlspecialchars($agresor) ?>" <?= ($nombreCompletoAgresor === $agresor) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($agresor) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <!-- enlace para ir a crear un agresor nuevo -->
+                <a href="nuevo_agresor.php" class="btn btn-secundario">Nuevo</a>
+            </div>
 
-        <label for="fechaIncidencia">Fecha de la incidencia</label>
-        <input type="date" name="fechaIncidencia" id="fechaIncidencia" value="<?= htmlspecialchars($fechaIncidencia) ?>"> <br>
-        <?php if (isset($errores['fecha'])): ?>
-    <p style="color: red;"><?= $errores['fecha'] ?></p>
-<?php endif; ?>
+            <label for="fechaIncidencia">Fecha de la incidencia</label>
+            <input type="date" name="fechaIncidencia" id="fechaIncidencia" value="<?= htmlspecialchars($fechaIncidencia) ?>">
+            <?php if (isset($errores['fecha'])): ?>
+                <p class="error"><?= $errores['fecha'] ?></p>
+            <?php endif; ?>
 
+            <label for="descripcionIncidencia">Descripcion de la incidencia</label>
+            <textarea name="descripcionIncidencia" id="descripcionIncidencia"><?= htmlspecialchars($descripcionIncidencia) ?></textarea>
+            <?php if (isset($errores['descripcion'])): ?>
+                <p class="error"><?= $errores['descripcion'] ?></p>
+            <?php endif; ?>
 
-        <label for="descripcionIncidencia">Descripcion de la incidencia</label>
-        <textarea name="descripcionIncidencia" id="descripcionIncidencia"><?= htmlspecialchars($descripcionIncidencia) ?></textarea>
-        <?php if (isset($errores['descripcion'])): ?>
-            <p style="color: red;"><?= $errores['descripcion'] ?></p>
-        <?php endif; ?>
-
-        <button type="submit">Enviar informe.</button>
-    </form>
-
-    <a href="index.php">Volver</a>
+            <button type="submit" class="btn">Enviar informe.</button>
+            <a href="index.php" class="btn btn-secundario">Volver</a>
+        </form>
+    </div>
 </body>
 </html>
